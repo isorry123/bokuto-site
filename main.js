@@ -6,7 +6,7 @@ const TRAILER = '';
 
 // The buy button: the full address of the store page. While the link is empty, nothing on the page offers the game for sale.
 // The price may stay empty. With one, the button shows it after the words.
-const BUY = { link: '', words: 'Buy the game', price: '' };
+const BUY = { link: 'https://isorry123.itch.io/bokuto', words: 'Buy the game', price: '$15' };
 
 const $ = (s) => document.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
