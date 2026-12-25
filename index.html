@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bokuto</title>
+<meta name="claude:search" content="The home page of Bokuto, a third-person sword-fighting comedy set in Japan in 1987. The top is a bright cartoon street in 3D where you swing a wooden sword in four directions and send thugs flying. Below it are the trailer, short films from the game, its places and bosses, and the free demo. A game landing page.">
+<meta name="description" content="Japan, 1987. You have a wooden sword, the yakuza have your girlfriend, and everything they land on is insured. A third-person sword-fighting comedy, with a free demo for your browser and for Windows.">
+<meta name="theme-color" content="#1277ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bokuto">
+<meta property="og:description" content="Japan, 1987. You have a wooden sword, the yakuza have your girlfriend, and everything they land on is insured.">
+<meta property="og:image" content="https://playbokuto.com/og.png">
+<meta property="og:url" content="https://playbokuto.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the free demo</a>
+
+<header>
+  <nav aria-label="Page">
+    <a href="#trailer" data-trailer hidden>Trailer</a>
+    <a href="#places">Places</a>
+    <a href="#bosses">Bosses</a>
+    <a href="#demo">Free demo</a>
+    <button id="sound" type="button" aria-pressed="true">Sound on</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div id="street" aria-hidden="true"></div>
+  <div id="words" aria-hidden="true"></div>
+  <div id="pad" role="group" aria-label="Swing the sword">
+    <button type="button" data-dir="up" aria-label="Swing up: launch him"><i>▲</i></button>
+    <button type="button" data-dir="left" aria-label="Swing left: send him left"><i>◀</i></button>
+    <button type="button" data-dir="right" aria-label="Swing right: send him right"><i>▶</i></button>
+    <button type="button" data-dir="down" aria-label="Swing down: flatten him"><i>▼</i></button>
+  </div>
+  <p id="hint">Press a side, or drag across him</p>
+  <div id="tag" aria-hidden="true"><small>Insured damage</small><b id="yen">¥0</b><em id="chain"></em></div>
+  <div class="intro">
+    <h1 class="logo"><span>BOKUTO</span><i lang="ja">木刀</i></h1>
+    <p><strong>Japan, 1987.</strong> You have a wooden sword, the yakuza have your girlfriend, and everything they land on is insured.</p>
+    <div class="row">
+      <a class="btn" href="https://isorry123.itch.io/bokuto">Play the free demo</a>
+      <a class="btn paper" href="#trailer" data-trailer hidden>Watch the trailer</a>
+      <a class="btn paper" href="#places" data-notrailer>Look around</a>
+    </div>
+  </div>
+</section>
+
+<section id="trailer" class="rice" data-trailer hidden>
+  <h2>Hit them so hard they become a star</h2>
+  <div class="frame" id="film"></div>
+</section>
+
+<section class="paperband two">
+  <div>
+    <h2>Don't worry, it's all insured</h2>
+    <p>You are Daikichi, a lazy small-town samurai. The yakuza have kidnapped Kayo, your girlfriend, and she has the only key to the flat. It's eleven in the morning, which is early for you.</p>
+    <p>The clan sold “protection” to every shop in town, and its accountant took the word literally. Now every flattened thug and every dented vending machine pays out, and the policy is in your name.</p>
+    <p>He follows you around with a clipboard. He won't help, but he may ask you to hit the more expensive one.</p>
+  </div>
+  <figure class="frame tilt"><video class="loop" muted loop playsinline preload="none" poster="media/insured.webp" src="media/insured.mp4" aria-label="A thug flies across the street into a vending machine, which pays 2,500 yen"></video></figure>
+</section>
+
+<section class="teal films">
+  <div class="head"><h2>One ridiculous thing in every map</h2><div class="arrows"><button id="back" type="button" aria-label="Previous film">◀</button><button id="next" type="button" aria-label="Next film">▶</button></div></div>
+  <div id="films" tabindex="0" role="group" aria-label="Five short films from the game">
+    <figure><video class="loop" muted loop playsinline preload="none" poster="media/cat.webp" src="media/cat.mp4"></video><figcaption><b>The lucky cat</b> As tall as a house, and in the way of anybody who leaves in a hurry.</figcaption></figure>
+    <figure><video class="loop" muted loop playsinline preload="none" poster="media/monster.webp" src="media/monster.mp4"></video><figcaption><b>The monster</b> Hit its boots and fourteen metres of rubber fall across a cardboard city.</figcaption></figure>
+    <figure><video class="loop" muted loop playsinline preload="none" poster="media/crane.webp" src="media/crane.mp4"></video><figcaption><b>The crane</b> It lets go of its concrete pipes, and the street does the rest.</figcaption></figure>
+    <figure><video class="loop" muted loop playsinline preload="none" poster="media/wall.webp" src="media/wall.mp4"></video><figcaption><b>The wall</b> A Saturday game show. Find the hole that fits you before the wall does.</figcaption></figure>
+    <figure><video class="loop" muted loop playsinline preload="none" poster="media/bear.webp" src="media/bear.mp4"></video><figcaption><b>The bear</b> It isn't angry. It was asleep, and it would like to hug somebody.</figcaption></figure>
+  </div>
+</section>
+
+<section id="places" class="night">
+  <h2>Ten places, and a different road every time</h2>
+  <p>A run starts in your own street and ends at the clan's gold palace. In between you come through four of the other eight places, shuffled again for every run.</p>
+  <div class="places">
+    <img loading="lazy" src="media/p-street.webp" width="550" height="310" alt="Shopping street">
+    <img loading="lazy" src="media/p-market.webp" width="550" height="310" alt="Fish market">
+    <img loading="lazy" src="media/p-parlour.webp" width="550" height="310" alt="Pachinko parlour">
+    <img loading="lazy" src="media/p-temple.webp" width="550" height="310" alt="Temple mountain">
+    <img loading="lazy" src="media/p-studio.webp" width="550" height="310" alt="Film studio">
+    <img loading="lazy" src="media/p-show.webp" width="550" height="310" alt="Game show">
+    <img loading="lazy" src="media/p-train.webp" width="550" height="310" alt="The 5:15 train">
+    <img loading="lazy" src="media/p-festival.webp" width="550" height="310" alt="Festival">
+    <img loading="lazy" src="media/p-ski.webp" width="550" height="310" alt="Ski resort">
+    <img loading="lazy" src="media/p-palace.webp" width="550" height="310" alt="Gold palace">
+  </div>
+</section>
+
+<section id="bosses" class="red two">
+  <figure class="frame"><img loading="lazy" src="media/bosses.webp" width="1106" height="1524" alt="Nineteen of the twenty bosses, and a question mark for the last one"></figure>
+  <div>
+    <h2>20 bosses, and one is in charge of lunch</h2>
+    <p>The clan is a very badly run company, and you're going to meet all of its management.</p>
+    <dl>
+      <dt>Big Gonda, Deputy Head of Lunch</dt><dd>He's in tears because somebody called his lunch “all rice”. Beat him once and he'll start to bring vegetables.</dd>
+      <dt>Loud Matsu, Head of Announcements</dt><dd>He's announcing the opening of a shop that closed in 1974.</dd>
+      <dt>Master Shido</dt><dd>He tells you the name of every blow before he strikes, and nobody has ever listened to the end.</dd>
+      <dt>Negidon</dt><dd>A monster made of rubber. The man inside has seen nothing since this morning.</dd>
+      <dt>Mr. Samugari, Head of Heating</dt><dd>He works on a mountain and never leaves his heated table, so he has put it on skis.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="paperband two">
+  <div>
+    <h2>Lose, and they carry you home</h2>
+    <p>Two thugs bow, pick you up and take you back to the noodle stall. You get a receipt for everything you broke, and the next morning you set out again. There's a little blood, and nobody dies.</p>
+    <ul>
+      <li>23 modifiers to stack, many of them on a single slash</li>
+      <li>23 special abilities to find along the way</li>
+      <li>Perks and boss trophies at the clothing store</li>
+      <li>Replays of your best launches</li>
+      <li>One job a day that is the same for everybody</li>
+      <li>50 city pop songs</li>
+    </ul>
+  </div>
+  <figure class="frame tilt back"><img loading="lazy" src="media/receipt.webp" width="1100" height="619" alt="A damage report that lists everything you broke, comes to 29,200 yen and is stamped Act of God"></figure>
+</section>
+
+<section id="demo" class="rice">
+  <h2>Play the shopping street for free</h2>
+  <p class="lead">Six maps with Big Gonda waiting at the end, as often as you like, with all modifiers and special abilities. The full game is still being made.</p>
+  <div class="tickets">
+    <a href="https://isorry123.itch.io/bokuto"><b>In your browser</b><span>About 43 MB to load. For a computer with a keyboard and a mouse.</span><i>Play on itch.io</i></a>
+    <a href="https://isorry123.itch.io/bokuto"><b>For Windows</b><span>A 149 MB zip for Windows 10 or 11. Sharper picture, more songs, gamepad support, and it films your best launch.</span><i>Download on itch.io</i></a>
+  </div>
+  <table>
+    <caption>Controls</caption>
+    <thead><tr><th scope="col">Do this</th><th scope="col">Mouse and keyboard</th><th scope="col">Gamepad</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Move</th><td>WASD</td><td>Left stick</td></tr>
+      <tr><th scope="row">Pick a direction</th><td>Flick the mouse</td><td>Right stick</td></tr>
+      <tr><th scope="row">Slash</th><td>Hold the left button, let go to swing</td><td>RT</td></tr>
+      <tr><th scope="row">Block</th><td>Right button</td><td>LT</td></tr>
+      <tr><th scope="row">Dodge</th><td>Space</td><td>A</td></tr>
+      <tr><th scope="row">Special abilities</th><td>E and R</td><td>X and Y</td></tr>
+    </tbody>
+  </table>
+</section>
+</main>
+
+<footer>
+  <p class="logo small"><span>BOKUTO</span><i lang="ja">木刀</i></p>
+  <p>Made by one developer, who is also making <a href="https://kugishi.com">Kugishi: Yakuza Tycoon</a>.</p>
+  <p><a href="https://isorry123.itch.io/bokuto">itch.io</a> <a href="https://isorry123.github.io">Blogscape</a></p>
+  <p class="fine"><span data-trailer hidden>Trailer music: “#007 City Pop BGM” by Royalty-free-BGM on BOOTH. </span>The clan, its crest and this Japan are made up.</p>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
