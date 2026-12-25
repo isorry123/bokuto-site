@@ -31,6 +31,7 @@
     <a href="#places">Places</a>
     <a href="#bosses">Bosses</a>
     <a href="#demo">Free demo</a>
+    <a class="hot" href="#demo" data-buy="link" hidden>Buy</a>
     <button id="sound" type="button" aria-pressed="true">Sound on</button>
   </nav>
 </header>
@@ -51,9 +52,10 @@
     <h1 class="logo"><span>BOKUTO</span><i lang="ja">木刀</i></h1>
     <p><strong>Japan, 1987.</strong> You have a wooden sword, the yakuza have your girlfriend, and everything they land on is insured.</p>
     <div class="row">
+      <a class="btn gold" href="#demo" data-buy="link" hidden><span data-buy="words">Buy the game</span></a>
       <a class="btn" href="https://isorry123.itch.io/bokuto">Play the free demo</a>
       <a class="btn paper" href="#trailer" data-trailer hidden>Watch the trailer</a>
-      <a class="btn paper" href="#places" data-notrailer>Look around</a>
+      <a class="btn paper" href="#places" data-notrailer data-nobuy>Look around</a>
     </div>
   </div>
 </section>
@@ -134,11 +136,12 @@
 
 <section id="demo" class="rice">
   <h2>Play the shopping street for free</h2>
-  <p class="lead">Six maps with Big Gonda waiting at the end, as often as you like, with all modifiers and special abilities. The full game is still being made.</p>
+  <p class="lead">Six maps with Big Gonda waiting at the end, as often as you like, with all modifiers and special abilities. <span data-nobuy>The full game is still being made.</span></p>
   <div class="tickets">
     <a href="https://isorry123.itch.io/bokuto"><b>In your browser</b><span>About 43 MB to load. For a computer with a keyboard and a mouse.</span><i>Play on itch.io</i></a>
     <a href="https://isorry123.itch.io/bokuto"><b>For Windows</b><span>A 149 MB zip for Windows 10 or 11. Sharper picture, more songs, gamepad support, and it films your best launch.</span><i>Download on itch.io</i></a>
   </div>
+  <a class="full" href="#demo" data-buy="link" hidden><span><b>The full game</b>Ten places and 20 bosses, for Windows. What you save up in the Windows demo is meant to carry over.</span><i data-buy="words">Buy the game</i></a>
   <table>
     <caption>Controls</caption>
     <thead><tr><th scope="col">Do this</th><th scope="col">Mouse and keyboard</th><th scope="col">Gamepad</th></tr></thead>

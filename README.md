@@ -15,5 +15,6 @@ Look at it here: `python -m http.server 8765` in this folder, then http://localh
 In the page you swing the way he flies: right sends him right. In the game you pick the side the sword comes from, so there it's the other way round.
 
 ## Good to know
+- `BUY` at the top of `main.js` is the buy button. While its link is empty, nothing shows. With one, a button appears in the menu, on the first screen and next to the demo, and the page stops saying that the full game is still being made.
 - `media/trailer.mp4` stays out of the repository (`.gitignore`).
 - Both demo buttons lead to https://isorry123.itch.io/bokuto, so that page has to be public.

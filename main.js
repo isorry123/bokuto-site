@@ -4,6 +4,10 @@
 // While this is empty, the page doesn't mention a trailer at all.
 const TRAILER = '';
 
+// The buy button: the full address of the store page. While the link is empty, nothing on the page offers the game for sale.
+// The price may stay empty. With one, the button shows it after the words.
+const BUY = { link: '', words: 'Buy the game', price: '' };
+
 const $ = (s) => document.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
@@ -82,6 +86,14 @@ if (TRAILER) {
   if (id) Object.assign(film, { src: `https://www.youtube-nocookie.com/embed/${id}?rel=0`, title: 'The Bokuto trailer', allow: 'encrypted-media; picture-in-picture; fullscreen', allowFullscreen: true, loading: 'lazy' });
   else { Object.assign(film, { src: TRAILER, controls: true, playsInline: true, preload: 'none', poster: 'media/trailer.webp' }); film.setAttribute('aria-label', 'The Bokuto trailer, 51 seconds, with music'); }
   $('#film').append(film);
+}
+
+// ---------- the buy button ----------
+if (BUY.link) {
+  const words = BUY.price ? `${BUY.words}, ${BUY.price}` : BUY.words;
+  document.querySelectorAll('[data-buy=words]').forEach((e) => { e.textContent = words; });
+  document.querySelectorAll('[data-buy=link]').forEach((a) => { a.href = BUY.link; a.hidden = false; });
+  document.querySelectorAll('[data-nobuy]').forEach((e) => { e.hidden = true; });
 }
 
 // ---------- film loops only run while somebody can see them ----------
