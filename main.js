@@ -2,7 +2,7 @@
 
 // The trailer: a YouTube link such as 'https://youtu.be/...', or a film of our own such as 'media/trailer.mp4'.
 // While this is empty, the page doesn't mention a trailer at all.
-const TRAILER = '';
+const TRAILER = 'https://youtu.be/NHNmvW4t9Fw';
 
 // The buy button: the full address of the store page. While the link is empty, nothing on the page offers the game for sale.
 // The price may stay empty. With one, the button shows it after the words.
