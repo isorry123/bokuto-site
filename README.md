@@ -15,6 +15,7 @@ Look at it here: `python -m http.server 8765` in this folder, then http://localh
 In the page you swing the way he flies: right sends him right. In the game you pick the side the sword comes from, so there it's the other way round.
 
 ## Good to know
+- Visits are counted by GoatCounter at https://playbokuto.goatcounter.com, and so are clicks on the buy and demo buttons (`data-goatcounter-click`). Visits on localhost aren't counted.
 - `BUY` at the top of `main.js` is the buy button. While its link is empty, nothing shows. With one, a button appears in the menu, on the first screen and next to the demo.
 - `media/trailer.mp4` stays out of the repository (`.gitignore`).
 - Both demo buttons lead to https://isorry123.itch.io/bokuto, so that page has to be public.
