@@ -33,7 +33,7 @@ showSound();
 // ---------- the price tag ----------
 const tag = $('#tag'), yenEl = $('#yen'), chainEl = $('#chain'), words = $('#words'), pad = $('#pad'), hint = $('#hint');
 let yen = 0, shown = 0, counting = false, played = false;
-function count() { shown += Math.max(1, Math.ceil((yen - shown) * .16)); if (shown >= yen) { shown = yen; counting = false; } yenEl.textContent = '¥' + shown.toLocaleString('en-US'); if (counting) requestAnimationFrame(count); }
+function count() { shown += Math.max(1, Math.ceil((yen - shown) * .16)); if (shown >= yen) { shown = yen; counting = false; } yenEl.textContent = shown.toLocaleString('en-US'); if (counting) requestAnimationFrame(count); }
 function word(text, at, cls = '') {
   const w = document.createElement('span'); w.className = 'word ' + cls; w.textContent = text;
   const r = words.getBoundingClientRect(); w.style.left = Math.max(70, Math.min(r.width - 70, at.x)) + 'px'; w.style.top = Math.max(95, Math.min(r.height - 40, at.y)) + 'px'; w.style.setProperty('--tilt', (Math.random() * 14 - 7).toFixed(1) + 'deg');
@@ -43,7 +43,7 @@ const page = {
   word, sound: play,
   money(amount, chain, at) {
     yen += amount * chain; if (!counting) { counting = true; requestAnimationFrame(count); }
-    word(`¥${amount.toLocaleString('en-US')}${chain > 1 ? ' x' + chain : ''}`, { x: at.x, y: at.y - 46 }, 'yen');
+    word(`${amount.toLocaleString('en-US')}${chain > 1 ? ' x' + chain : ''}`, { x: at.x, y: at.y - 46 }, 'yen');
     if (!still) tag.animate([{ transform: 'rotate(-3deg) scale(1)' }, { transform: 'rotate(4deg) scale(1.12)' }, { transform: 'rotate(-3deg) scale(1)' }], { duration: 260, easing: 'ease-out' });
     this.chain(chain);
   },
